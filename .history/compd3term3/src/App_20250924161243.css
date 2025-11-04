@@ -1,0 +1,224 @@
+/* App shell */
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.app-title {
+  margin: 0;
+}
+
+.content {
+  display: block;
+  width: 100%;
+}
+
+/* Main layout with book grid and add button column */
+.main-layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Grid layout for book cards only - exactly 5 per row */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 220px);
+  gap: 24px;
+  align-items: stretch;
+  justify-content: center;
+}
+
+/* Add button column - separate from book grid, positioned between rows */
+.add-button-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 344px; /* 320px (card height) + 24px (gap) = 344px to position between first and second row */
+}
+
+/* Book card sizing and layout */
+.book-card {
+  width: 220px;
+  height: 320px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.book-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.book-card.selected {
+  border: 3px solid #6366f1;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(34, 211, 238, 0.05) 100%);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
+}
+
+.book-image {
+  width: 100%;
+  height: 60%;
+  object-fit: contain;
+  display: block;
+  background: #f6f6f6;
+  padding: 8px;
+}
+
+.book-info {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 40%;
+  justify-content: space-between;
+}
+
+.book-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  height: 2.6em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  margin-bottom: 8px;
+}
+
+.book-price {
+  color: #666;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 8px;
+}
+
+.book-details-anchor {
+  font-size: 13px;
+  color: #4f46e5;
+  margin-top: auto;
+}
+
+/* Add button styled as a card with same size */
+.add-card {
+  width: 220px;
+  height: 320px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(34, 211, 238, 0.25);
+}
+
+.add-card:hover {
+  filter: brightness(1.05);
+}
+
+.add-symbol {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.add-text {
+  font-weight: 600;
+}
+
+.app-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  text-align: center;
+  color: #666;
+}
+
+/* Responsive layout adjustments */
+@media (max-width: 1400px) {
+  .main-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  
+  .book-grid {
+    grid-template-columns: repeat(5, 220px);
+    gap: 20px;
+  }
+  
+  .add-button-column {
+    margin-top: 340px; /* 320px (card height) + 20px (gap) = 340px */
+  }
+}
+
+@media (max-width: 1200px) {
+  .book-grid {
+    grid-template-columns: repeat(4, 200px);
+    gap: 16px;
+  }
+  
+  .book-card,
+  .add-card {
+    width: 200px;
+    height: 300px;
+  }
+  
+  .add-button-column {
+    margin-top: 316px; /* 300px (card height) + 16px (gap) = 316px */
+  }
+}
+
+@media (max-width: 900px) {
+  .book-grid {
+    grid-template-columns: repeat(3, 180px);
+    gap: 16px;
+  }
+  
+  .book-card,
+  .add-card {
+    width: 180px;
+    height: 280px;
+  }
+  
+  .add-button-column {
+    margin-top: 296px; /* 280px (card height) + 16px (gap) = 296px */
+  }
+}
+
+@media (max-width: 600px) {
+  .book-grid {
+    grid-template-columns: repeat(2, 160px);
+    gap: 12px;
+  }
+  
+  .book-card,
+  .add-card {
+    width: 160px;
+    height: 260px;
+  }
+  
+  .add-button-column {
+    margin-top: 272px; /* 260px (card height) + 12px (gap) = 272px */
+  }
+}
